@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Spanish Step-by-Step Interactive</title>
+    <link rel="stylesheet" href="styles.css?v=20260521-2">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-language"></i>
+                <h2>EspañolApp</h2>
+            </div>
+            
+            <div class="user-stats">
+                <div class="xp-bar">
+                    <div class="xp-fill" id="xpFill" style="width: 0%;"></div>
+                </div>
+                <p>Level <span id="userLevel">1</span> | <span id="userXp">0</span> XP</p>
+                <p>Points: <span id="userPoints">0</span> <i class="fas fa-star" style="color:#FFD700;"></i></p>
+            </div>
+
+            <ul class="nav-links">
+                <li><button class="nav-btn active" data-view="home"><i class="fas fa-home"></i> Home</button></li>
+                <li><button class="nav-btn" data-view="flashcards"><i class="fas fa-clone"></i> Vocab Flashcards</button></li>
+                <li><button class="nav-btn" data-view="articleMatch"><i class="fas fa-puzzle-piece"></i> Article Sort (El/La)</button></li>
+                <li><button class="nav-btn" data-view="adjectives"><i class="fas fa-check-circle"></i> Adjectives</button></li>
+                <li class="nav-section-title">Chapter 2</li>
+                <li><button class="nav-btn" data-view="pronouns"><i class="fas fa-users"></i> Subject Pronouns</button></li>
+                <li><button class="nav-btn" data-view="serEstar"><i class="fas fa-balance-scale"></i> Ser vs Estar</button></li>
+                <li class="nav-section-title">Chapter 3</li>
+                <li><button class="nav-btn" data-view="interrogatives"><i class="fas fa-question-circle"></i> Question Words</button></li>
+                <li><button class="nav-btn" data-view="calendar"><i class="fas fa-calendar-alt"></i> Calendar Flashcards</button></li>
+                <li class="nav-section-title">Chapter 4</li>
+                <li><button class="nav-btn" data-view="numbers"><i class="fas fa-calculator"></i> Numbers</button></li>
+                <li class="nav-section-title">Chapters 5-7 (Verbs)</li>
+                <li><button class="nav-btn" data-view="ch5verbs"><i class="fas fa-play"></i> Regular Verbs</button></li>
+                <li><button class="nav-btn" data-view="ch6verbs"><i class="fas fa-bolt"></i> Irregular Verbs</button></li>
+                <li><button class="nav-btn" data-view="ch7verbs"><i class="fas fa-forward"></i> The Future (Ir a)</button></li>
+                <li class="nav-section-title">Chapters 8-10</li>
+                <li><button class="nav-btn" data-view="ch8adj"><i class="fas fa-magic"></i> Adjectives & Adverbs</button></li>
+                <li><button class="nav-btn" data-view="ch9neg"><i class="fas fa-ban"></i> Negatives & Por/Para</button></li>
+                <li><button class="nav-btn" data-view="ch10obj"><i class="fas fa-heart"></i> Objects (Gustar)</button></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <!-- Home View -->
+            <section id="home" class="view active-view">
+                <h1>Welcome to Spanish Step-by-Step</h1>
+                <p class="subtitle">Based on Chapter 1: Nouns, Articles, and Adjectives</p>
+                
+                <div class="cards-grid">
+                    <div class="dashboard-card" onclick="app.switchView('flashcards')">
+                        <i class="fas fa-clone icon-large"></i>
+                        <h3>Learn Vocabulary</h3>
+                        <p>Master the foundational vocabulary from masculine and feminine nouns.</p>
+                    </div>
+                    <div class="dashboard-card" onclick="app.switchView('articleMatch')">
+                        <i class="fas fa-puzzle-piece icon-large"></i>
+                        <h3>Article Match</h3>
+                        <p>Practice identifying exactly which definite/indefinite article matches the noun.</p>
+                    </div>
+                    <div class="dashboard-card" onclick="app.switchView('adjectives')">
+                        <i class="fas fa-check-circle icon-large"></i>
+                        <h3>Adjective Agreement</h3>
+                        <p>Learn to match adjectives to the gender and number of nouns.</p>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 40px; margin-bottom: 24px;">Chapter 2: Estar, Ser, & Pronouns</h2>
+                <div class="cards-grid">
+                    <div class="dashboard-card" onclick="app.switchView('pronouns')">
+                        <i class="fas fa-users icon-large"></i>
+                        <h3>Subject Pronouns</h3>
+                        <p>Identify the correct Spanish subject pronoun (yo, tú, él...).</p>
+                    </div>
+                    <div class="dashboard-card" onclick="app.switchView('serEstar')">
+                        <i class="fas fa-balance-scale icon-large"></i>
+                        <h3>Ser vs Estar</h3>
+                        <p>Practice choosing between the two verbs for "to be".</p>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 40px; margin-bottom: 24px;">Chapter 3: Hay, Interrogatives, Calendar</h2>
+                <div class="cards-grid">
+                    <div class="dashboard-card" onclick="app.switchView('interrogatives')">
+                        <i class="fas fa-question-circle icon-large"></i>
+                        <h3>Interrogatives</h3>
+                        <p>Learn the question words (Qué, Dónde, Cuándo, etc.)</p>
+                    </div>
+                    <div class="dashboard-card" onclick="app.switchView('calendar')">
+                        <i class="fas fa-calendar-alt icon-large"></i>
+                        <h3>Calendar Vocab</h3>
+                        <p>Flashcards for Days, Months, and Seasons.</p>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 40px; margin-bottom: 24px;">Chapter 4: Numbers & Dates</h2>
+                <div class="cards-grid">
+                    <div class="dashboard-card" onclick="app.switchView('numbers')">
+                        <i class="fas fa-calculator icon-large"></i>
+                        <h3>Numbers</h3>
+                        <p>Practice writing and reading numbers in Spanish.</p>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 40px; margin-bottom: 24px;">Chapters 5-7: Action! (Verbs)</h2>
+                <div class="cards-grid">
+                    <div class="dashboard-card" onclick="app.switchView('ch5verbs')">
+                        <i class="fas fa-play icon-large"></i>
+                        <h3>Regular Verbs (Ch 5)</h3>
+                        <p>Conjugate -ar, -er, and -ir verbs correctly.</p>
+                    </div>
+                    <div class="dashboard-card" onclick="app.switchView('ch6verbs')">
+                        <i class="fas fa-bolt icon-large"></i>
+                        <h3>Irregular Verbs (Ch 6)</h3>
+                        <p>Master verbs like tener, hacer, and salir.</p>
+                    </div>
+                    <div class="dashboard-card" onclick="app.switchView('ch7verbs')">
+                        <i class="fas fa-forward icon-large"></i>
+                        <h3>The Future 'Ir a' (Ch 7)</h3>
+                        <p>Practice expressing the future and idioms using 'Ir'.</p>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 40px; margin-bottom: 24px;">Chapters 8-10: Details & Objects</h2>
+                <div class="cards-grid">
+                    <div class="dashboard-card" onclick="app.switchView('ch8adj')">
+                        <i class="fas fa-magic icon-large"></i>
+                        <h3>Adjectives & Adverbs (Ch 8)</h3>
+                        <p>Comparatives, possessives, and adverbs.</p>
+                    </div>
+                    <div class="dashboard-card" onclick="app.switchView('ch9neg')">
+                        <i class="fas fa-ban icon-large"></i>
+                        <h3>Negatives & Por/Para (Ch 9)</h3>
+                        <p>Using 'nada', 'nunca' and distinguishing por/para.</p>
+                    </div>
+                    <div class="dashboard-card" onclick="app.switchView('ch10obj')">
+                        <i class="fas fa-heart icon-large"></i>
+                        <h3>Indirect Objects (Ch 10)</h3>
+                        <p>Mastering 'Me gusta', 'Le gustan' and object pronouns.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flashcards View -->
+            <section id="flashcards" class="view">
+                <div class="header-action">
+                    <h2>Vocabulary Flashcards</h2>
+                    <span class="badge">Lesson 1</span>
+                </div>
+                
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <h3 id="fc-spanish">el libro</h3>
+                                <p class="hint">Click to flip</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <h3 id="fc-english">the book</h3>
+                                <p class="gender-tag" id="fc-gender">Masculine</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-secondary" id="fc-prev"><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button class="btn btn-primary" id="fc-next">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- Article Match View -->
+            <section id="articleMatch" class="view">
+                <div class="header-action">
+                    <h2>Article Sort Game</h2>
+                    <span class="score-display">Score: <span id="articleScore">0</span></span>
+                </div>
+                <p>Drag or click the correct definite article for the given noun.</p>
+                
+                <div class="game-board">
+                    <div class="current-word-display" id="amTargetWord">
+                        <h1 id="amWord">libro</h1>
+                        <p id="amTranslation">(the book)</p>
+                    </div>
+                    
+                    <div class="options-grid" id="amOptions">
+                        <button class="option-btn" data-article="el">el</button>
+                        <button class="option-btn" data-article="la">la</button>
+                        <button class="option-btn" data-article="los">los</button>
+                        <button class="option-btn" data-article="las">las</button>
+                    </div>
+                    <div id="amFeedback" class="feedback hidden"></div>
+                </div>
+            </section>
+
+            <!-- Adjectives Game View -->
+            <section id="adjectives" class="view">
+                <div class="header-action">
+                    <h2>Adjective Agreement</h2>
+                    <span class="score-display">Score: <span id="adjScore">0</span></span>
+                </div>
+                <p>Complete the phrase so the adjective matches the gender and number of the noun.</p>
+
+                <div class="game-board">
+                    <div class="sentence-builder">
+                        <span id="adjArticle">Un</span>
+                        <span class="highlight" id="adjNoun">vestido</span>
+                        <div class="drop-zone" id="adjBlank">____</div>
+                    </div>
+                    <p class="translation-hint" id="adjHint">(A red dress)</p>
+
+                    <div class="options-grid" id="adjOptions">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div id="adjFeedback" class="feedback hidden"></div>
+                </div>
+            </section>
+
+            <!-- Pronouns View -->
+            <section id="pronouns" class="view">
+                <div class="header-action">
+                    <h2>Subject Pronouns Match</h2>
+                    <span class="score-display">Score: <span id="pronounScore">0</span></span>
+                </div>
+                <p>Select the correct Spanish subject pronoun for the given English pronoun or subjects.</p>
+                
+                <div class="game-board">
+                    <div class="current-word-display">
+                        <h1 id="pronounPrompt">I</h1>
+                        <p id="pronounHint">(singular, first person)</p>
+                    </div>
+                    
+                    <div class="options-grid" id="pronounOptions">
+                        <!-- Filled dynamically -->
+                    </div>
+                    <div id="pronounFeedback" class="feedback hidden"></div>
+                </div>
+            </section>
+
+            <!-- Ser vs Estar View -->
+            <section id="serEstar" class="view">
+                <div class="header-action">
+                    <h2>Ser vs Estar Quiz</h2>
+                    <span class="score-display">Score: <span id="serEstarScore">0</span></span>
+                </div>
+                <p>Choose the correct form of the verb "to be" based on the sentence's context (Location, description, etc.)</p>
+
+                <div class="game-board">
+                    <div class="sentence-builder">
+                        <span id="seSentenceStart">Daniel</span>
+                        <div class="drop-zone" id="seBlank">____</div>
+                        <span id="seSentenceEnd">muy cansado hoy.</span>
+                    </div>
+                    <p class="translation-hint" id="seHint">Context: Health/Condition</p>
+
+                    <div class="options-grid" id="seOptions">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div id="seFeedback" class="feedback hidden"></div>
+                </div>
+            </section>
+
+            <!-- Interrogatives View -->
+            <section id="interrogatives" class="view">
+                <div class="header-action">
+                    <h2>Interrogative Words</h2>
+                    <span class="score-display">Score: <span id="intScore">0</span></span>
+                </div>
+                <p>Fill in the blank with the appropriate question word.</p>
+
+                <div class="game-board">
+                    <div class="sentence-builder" style="font-size: 28px;">
+                        ¿<div class="drop-zone" id="intBlank">____</div>
+                        <span id="intSentence">están los estudiantes?</span>
+                    </div>
+                    <p class="translation-hint" id="intHint">(Where are the students?)</p>
+
+                    <div class="options-grid" id="intOptions">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div id="intFeedback" class="feedback hidden"></div>
+                </div>
+            </section>
+
+            <!-- Calendar Flashcards View -->
+            <section id="calendar" class="view">
+                <div class="header-action">
+                    <h2>Calendar Flashcards</h2>
+                    <span class="badge">Chapter 3</span>
+                </div>
+                
+                <div class="flashcard-container">
+                    <div class="flashcard" id="calFlashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <h3 id="cal-spanish">el lunes</h3>
+                                <p class="hint">Click to flip</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <h3 id="cal-english">Monday</h3>
+                                <p class="gender-tag" id="cal-category">Day of the Week</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-secondary" id="cal-prev"><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button class="btn btn-primary" id="cal-next">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- Numbers Game View -->
+            <section id="numbers" class="view">
+                <div class="header-action">
+                    <h2>Spanish Numbers</h2>
+                    <span class="score-display">Score: <span id="numScore">0</span></span>
+                </div>
+                <p>Select the correct Spanish spelling for the number shown.</p>
+
+                <div class="game-board">
+                    <div class="current-word-display">
+                        <h1 id="numPrompt">25</h1>
+                    </div>
+                    
+                    <div class="options-grid" id="numOptions">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div id="numFeedback" class="feedback hidden"></div>
+                </div>
+            </section>
+
+            <!-- Ch 5 Regular Verbs View -->
+            <section id="ch5verbs" class="view">
+                <div class="header-action">
+                    <h2>Regular Verbs (-ar, -er, -ir)</h2>
+                    <span class="score-display">Score: <span id="ch5Score">0</span></span>
+                </div>
+                <p>Select the correct present tense conjugation based on the pronoun and infinitive.</p>
+                <div class="game-board">
+                    <div class="sentence-builder">
+                        <span id="ch5Pronoun" class="highlight">Nosotros</span>
+                        <div class="drop-zone" id="ch5Blank">____</div>
+                    </div>
+                    <p class="translation-hint" id="ch5Hint">(hablar)</p>
+                    <div class="options-grid" id="ch5Options"></div>
+                    <div id="ch5Feedback" class="feedback hidden"></div>
+                </div>
+            </section>
+
+            <!-- Ch 6 Irregular Verbs View -->
+            <section id="ch6verbs" class="view">
+                <div class="header-action">
+                    <h2>Irregular Verbs</h2>
+                    <span class="score-display">Score: <span id="ch6Score">0</span></span>
+                </div>
+                <p>Master the present tense of irregular verbs like tener, hacer, and salir.</p>
+                <div class="game-board">
+                    <div class="sentence-builder">
+                        <span id="ch6Pronoun" class="highlight">Yo</span>
+                        <div class="drop-zone" id="ch6Blank">____</div>
+                    </div>
+                    <p class="translation-hint" id="ch6Hint">(tener - to have)</p>
+                    <div class="options-grid" id="ch6Options"></div>
+                    <div id="ch6Feedback" class="feedback hidden"></div>
+                </div>
+            </section>
+
+            <!-- Ch 7 The Future View -->
+            <section id="ch7verbs" class="view">
+                <div class="header-action">
+                    <h2>The Future 'Ir' & Idioms</h2>
+                    <span class="score-display">Score: <span id="ch7Score">0</span></span>
+                </div>
+                <p>Complete the sentence to express the near future (Ir + a + infinitive) or common idioms.</p>
+                <div class="game-board">
+                    <div class="sentence-builder">
+                        <span id="ch7Start">Yo</span>
+                        <div class="drop-zone" id="ch7Blank">____</div>
+                        <span id="ch7End">comer.</span>
+                    </div>
+                    <p class="translation-hint" id="ch7Hint">(I am going to eat.)</p>
+                    <div class="options-grid" id="ch7Options"></div>
+                    <div id="ch7Feedback" class="feedback hidden"></div>
+                </div>
+            </section>
+
+            <!-- Ch 8 Adjectives View -->
+            <section id="ch8adj" class="view">
+                <div class="header-action">
+                    <h2>Adjectives & Adverbs</h2>
+                    <span class="score-display">Score: <span id="ch8Score">0</span></span>
+                </div>
+                <p>Complete the sentence using the correct possessive, demonstrative, or comparative word.</p>
+                <div class="game-board">
+                    <div class="sentence-builder">
+                        <span id="ch8Start">Juan es</span>
+                        <div class="drop-zone" id="ch8Blank">____</div>
+                        <span id="ch8End">alto que yo.</span>
+                    </div>
+                    <p class="translation-hint" id="ch8Hint">(Juan is taller than me.)</p>
+                    <div class="options-grid" id="ch8Options"></div>
+                    <div id="ch8Feedback" class="feedback hidden"></div>
+                </div>
+            </section>
+
+            <!-- Ch 9 Negatives View -->
+            <section id="ch9neg" class="view">
+                <div class="header-action">
+                    <h2>Negatives & Por/Para</h2>
+                    <span class="score-display">Score: <span id="ch9Score">0</span></span>
+                </div>
+                <p>Choose the correct negative word (nunca, nada) or preposition (por, para).</p>
+                <div class="game-board">
+                    <div class="sentence-builder">
+                        <span id="ch9Start">No veo a</span>
+                        <div class="drop-zone" id="ch9Blank">____</div>
+                        <span id="ch9End">.</span>
+                    </div>
+                    <p class="translation-hint" id="ch9Hint">(I don't see anyone.)</p>
+                    <div class="options-grid" id="ch9Options"></div>
+                    <div id="ch9Feedback" class="feedback hidden"></div>
+                </div>
+            </section>
+
+            <!-- Ch 10 Objects View -->
+            <section id="ch10obj" class="view">
+                <div class="header-action">
+                    <h2>Indirect Objects & Gustar</h2>
+                    <span class="score-display">Score: <span id="ch10Score">0</span></span>
+                </div>
+                <p>Practice identifying exactly which indirect object pronoun fits.</p>
+                <div class="game-board">
+                    <div class="sentence-builder">
+                        <span id="ch10Start">A ella</span>
+                        <div class="drop-zone" id="ch10Blank">____</div>
+                        <span id="ch10End">gusta leer.</span>
+                    </div>
+                    <p class="translation-hint" id="ch10Hint">(She likes to read.)</p>
+                    <div class="options-grid" id="ch10Options"></div>
+                    <div id="ch10Feedback" class="feedback hidden"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="data.js?v=20260521-2"></script>
+    <script src="app.js?v=20260521-2"></script>
+</body>
+</html>
